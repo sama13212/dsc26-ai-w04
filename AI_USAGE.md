@@ -1,15 +1,26 @@
-# AI usage
 
-<!-- Replace every comment below with your own words. Short is fine. Your Track Mentor reads it. -->
+# AI Usage
 
-## Tools I used, and for what
+## Tools Used
 
-<!-- e.g. "Claude for a first BM25 draft; Copilot autocomplete in cite.py" -->
+AI assistance was used to:
+- Understand the project requirements and implementation structure.
+- Develop and review Arabic text normalization and tokenization.
 
-## Where AI-written chunking or BM25 code broke one of the spec's rules
+## Debugging Example
 
-<!-- Which rule, and how you found it (a property test, a counter-example, the formula). -->
+During chunking implementation, the Chunk dataclass constructor required the field `chunk_id`, not `id`. This was corrected after checking the shared type definition and running the public tests.
 
-## My recall@3 table (from EVAL.md) and why hybrid did or did not win
+The public test suite was rerun after the correction and all 5 tests passed.
 
-<!-- Paste the table and add one sentence. -->
+## Evaluation Results
+
+| Method | Recall@3 |
+|---|---:|
+| BM25 | 91.67% |
+| Dense | 91.67% |
+| Hybrid | 91.67% |
+
+## Reflection
+
+The hybrid approach did not outperform the individual retrieval methods on the current evaluation set because all three methods retrieved 11 out of 12 relevant queries. Combining BM25 and dense rankings did not recover the missed q12 result.
